@@ -1,0 +1,216 @@
+
+-- BLACK GALAXY GUI
+-- For your own Roblox Studio experience
+-- Place this LocalScript in StarterPlayerScripts
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "BlackGalaxy"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local black = Color3.fromRGB(5, 5, 8)
+local white = Color3.fromRGB(240, 240, 245)
+local gray = Color3.fromRGB(150, 150, 160)
+
+-- Main background
+local bg = Instance.new("ImageLabel")
+bg.Name = "GalaxyBackground"
+bg.Size = UDim2.fromScale(1, 1)
+bg.BackgroundColor3 = black
+bg.Image = "rbxassetid://YOUR_IMAGE_ID"
+bg.ScaleType = Enum.ScaleType.Crop
+bg.Parent = gui
+
+local shade = Instance.new("Frame")
+shade.Size = UDim2.fromScale(1, 1)
+shade.BackgroundColor3 = black
+shade.BackgroundTransparency = 0.35
+shade.BorderSizePixel = 0
+shade.Parent = bg
+
+-- Main panel
+local panel = Instance.new("Frame")
+panel.Name = "MainPanel"
+panel.Size = UDim2.new(0.88, 0, 0.72, 0)
+panel.Position = UDim2.fromScale(0.06, 0.14)
+panel.BackgroundColor3 = black
+panel.BackgroundTransparency = 0.13
+panel.BorderSizePixel = 0
+panel.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 16)
+corner.Parent = panel
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = white
+stroke.Transparency = 0.25
+stroke.Thickness = 1.5
+stroke.Parent = panel
+
+-- Header
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -20, 0, 48)
+title.Position = UDim2.fromOffset(10, 5)
+title.BackgroundTransparency = 1
+title.Text = "✦ BLACK GALAXY ✦"
+title.TextColor3 = white
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = panel
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, -20, 0, 22)
+subtitle.Position = UDim2.fromOffset(10, 49)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "BUILD A GALAXY  |  MOBILE EDITION"
+subtitle.TextColor3 = gray
+subtitle.TextScaled = true
+subtitle.Font = Enum.Font.Gotham
+subtitle.Parent = panel
+
+-- Content
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -24, 1, -125)
+content.Position = UDim2.fromOffset(12, 85)
+content.BackgroundTransparency = 1
+content.Parent = panel
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 10)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Parent = content
+
+local function makeButton(text)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, 0, 0, 43)
+    button.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    button.TextColor3 = white
+    button.Text = text
+    button.TextSize = 15
+    button.Font = Enum.Font.GothamBold
+    button.AutoButtonColor = true
+    button.Parent = content
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 9)
+    c.Parent = button
+
+    local s = Instance.new("UIStroke")
+    s.Color = gray
+    s.Transparency = 0.45
+    s.Parent = button
+
+    return button
+end
+
+-- Auto Click UI
+local autoClick = false
+local cps = 10
+
+local clickButton = makeButton("AUTO CLICK  :  OFF")
+
+clickButton.MouseButton1Click:Connect(function()
+    autoClick = not autoClick
+    clickButton.Text = "AUTO CLICK  :  " ..
+        (autoClick and "ON" or "OFF")
+end)
+
+-- CPS control
+local cpsButton = makeButton("CLICK SPEED  :  10 CPS")
+
+cpsButton.MouseButton1Click:Connect(function()
+    cps = cps + 5
+    if cps > 50 then
+        cps = 5
+    end
+    cpsButton.Text = "CLICK SPEED  :  " .. cps .. " CPS"
+end)
+
+-- Official rewards information
+local incomeButton = makeButton("DOUBLE INCOME  :  OFFICIAL REWARDS")
+
+local eggButton = makeButton("PET EGG  :  CHECK OFFICIAL REWARDS")
+
+incomeButton.MouseButton1Click:Connect(function()
+    incomeButton.Text = "DOUBLE INCOME : CHECK GAME REWARDS"
+end)
+
+eggButton.MouseButton1Click:Connect(function()
+    eggButton.Text = "PET EGG : CHECK GAME REWARDS"
+end)
+
+-- Hide GUI
+local hideButton = Instance.new("TextButton")
+hideButton.Size = UDim2.new(1, -24, 0, 35)
+hideButton.Position = UDim2.new(0, 12, 1, -43)
+hideButton.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+hideButton.Text = "HIDE GALAXY"
+hideButton.TextColor3 = white
+hideButton.Font = Enum.Font.GothamBold
+hideButton.TextSize = 14
+hideButton.Parent = panel
+
+local mini = Instance.new("TextButton")
+mini.Size = UDim2.fromOffset(110, 42)
+mini.Position = UDim2.new(0, 15, 0.5, 0)
+mini.Text = "✦ BLACK GALAXY"
+mini.TextColor3 = white
+mini.BackgroundColor3 = black
+mini.Font = Enum.Font.GothamBold
+mini.TextSize = 12
+mini.Visible = false
+mini.Parent = gui
+
+hideButton.MouseButton1Click:Connect(function()
+    panel.Visible = false
+    mini.Visible = true
+end)
+
+mini.MouseButton1Click:Connect(function()
+    panel.Visible = true
+    mini.Visible = false
+end)
+
+-- Drag panel on mobile or PC
+local dragging = false
+local dragStart
+local startPos
+
+title.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = panel.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        panel.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+print("BLACK GALAXY GUI LOADED")
